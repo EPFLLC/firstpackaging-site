@@ -24,10 +24,11 @@ export default function Home() {
 
       {/* Why Us */}
       <section
-        className="flex min-h-[85vh] border-t border-mist max-md:flex-col"
+        className="flex flex-wrap min-h-[85vh] border-t border-mist max-md:flex-col"
         id="why-us"
       >
-        <div className="relative h-[600px] w-[48%] shrink-0 overflow-hidden bg-mist max-lg:h-[520px] max-md:h-[56vw] max-md:w-full">
+
+        <div className="relative aspect-square w-[48%] shrink-0 self-start overflow-hidden bg-mist max-md:w-full">
           <img
             src={whyUs.image.src}
             alt={whyUs.image.alt}
@@ -68,23 +69,32 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-2">
-            <p className="font-body text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.14em] text-muted">
-              Countries we operate in
-            </p>
-            <p className="mt-0 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-[15px] font-bold uppercase tracking-[0.04em] text-ink">
-              {site.operations.map((country, index) => (
-                <React.Fragment key={country}>
-                  {index > 0 && (
-                    <span aria-hidden className="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded text-[10px] font-semibold">
-                      ·
-                    </span>
-                  )}
-                  <span className="relative z-10">{country}</span>
-                </React.Fragment>
+        </div>
+
+        {/* Countries we operate in */}
+        <div className="flex w-full gap-10 border-t border-mist px-14 py-16 max-md:flex-col-reverse max-md:px-6 max-md:py-12"><div className="flex w-1/3 flex-col justify-center max-md:w-full">
+          <p className={`mb-4 ${EYEBROW}`}>Global Presence</p>
+          <Headline
+            lines={["Countries of Operations"]}
+            className="text-[clamp(32px,3.5vw,52px)]"
+          />
+        </div>
+
+          <div className="w-2/3 max-md:w-full">
+            <div className="grid grid-cols-2 gap-6 max-sm:grid-cols-1">
+              {site.operations.map((country) => (
+                <div
+                  key={country}
+                  className="border border-mist bg-white px-8 py-8 transition-colors hover:border-primary"
+                >
+                  <h4 className="border-b-2 border-primary pb-2 font-display text-[36px] leading-none uppercase tracking-[0.04em] text-ink max-md:text-[28px]">
+                    {country}
+                  </h4>
+                </div>
               ))}
-            </p>
+            </div>
           </div>
+
         </div>
       </section>
 
