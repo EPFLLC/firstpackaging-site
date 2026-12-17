@@ -108,6 +108,20 @@
         "description": "Tailored solutions for your requirements.",
         "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+4",
         "alt": "Custom packaging"
+      },
+      {
+        "num": "05",
+        "title": "SUSTAINABLE PACKAGING",
+        "description": "Eco-friendly materials and processes.",
+        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+5",
+        "alt": "Sustainable packaging"
+      },
+      {
+        "num": "06",
+        "title": "DESIGN SUPPORT",
+        "description": "Expert guidance from concept to completion.",
+        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+6",
+        "alt": "Design support"
       }
     ]
   },
