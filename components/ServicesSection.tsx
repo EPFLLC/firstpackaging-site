@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback, useSyncExternalStore } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Headline from '../components/Headline';
 import Button from '../components/Button';
@@ -9,6 +9,15 @@ import data from '@/data.json';
 const EYEBROW =
   'font-body text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.14em] text-muted';
 
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+const getReducedMotionSnapshot = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getReducedMotionServerSnapshot = () => false;
+
 export default function ServicesSection() {
   const { services } = data;
   const sectionRef = useRef<HTMLElement>(null);
@@ -16,15 +25,11 @@ export default function ServicesSection() {
   const viewportRef = useRef<HTMLDivElement>(null);
 
   const [progress, setProgress] = useState(0);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mqReduced.matches);
-    const onReducedChange = () => setPrefersReducedMotion(mqReduced.matches);
-    mqReduced.addEventListener('change', onReducedChange);
-    return () => mqReduced.removeEventListener('change', onReducedChange);
-  }, []);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
 
   useEffect(() => {
     const section = sectionRef.current;

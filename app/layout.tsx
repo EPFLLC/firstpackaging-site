@@ -91,16 +91,9 @@ const structuredData = {
       address: {
         "@type": "PostalAddress",
         addressRegion: site.address,
-        addressCountry: "AE",
+        addressCountry: "OM",
       },
-      /* display codes in data.json expanded for search engines */
-      areaServed: site.operations.map(code => {
-        const fullNames: Record<string, string> = {
-          KSA: "Saudi Arabia",
-          UAE: "United Arab Emirates",
-        };
-        return fullNames[code] ?? code;
-      }),
+      areaServed: site.operations.map(op => op.full),
     },
     {
       "@type": "WebSite",

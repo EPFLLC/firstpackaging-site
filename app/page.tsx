@@ -7,7 +7,7 @@ import Button from '../components/Button';
 import ServicesSection from '../components/ServicesSection';
 import data from '@/data.json';
 
-const { site, services, whyUs, faq, cta, footer } = data;
+const { site, whyUs, faq, cta, footer } = data;
 
 /** shared eyebrow typography (margin is set per instance) */
 const EYEBROW =
