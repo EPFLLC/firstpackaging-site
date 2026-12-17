@@ -49,7 +49,7 @@
       { "href": "#services", "label": "SERVICES" },
       { "href": "#contact", "label": "CONTACT" }
     ],
-    "quote": { "label": "GET A QUOTE →", "href": "#contact" }
+    "quote": { "label": "GET A QUOTE", "href": "#contact" }
   },
   "hero": {
     "ghost": "FIRST",
@@ -57,8 +57,8 @@
     "title": ["ONE STOP FOR", { "text": "INDUSTRIAL", "accent": true }, "PACKAGING."],
     "description": "From flexible pouches and laminated rolls to labels and aluminium foil lids, we provide packaging solutions that work for your product and industry.",
     "buttons": [
-      { "label": "OUR SOLUTIONS →", "href": "#services", "variant": "primary" },
-      { "label": "GET A QUOTE →", "href": "#contact", "variant": "secondary" }
+      { "label": "OUR SOLUTIONS", "href": "#services", "variant": "primary" },
+      { "label": "GET A QUOTE", "href": "#contact", "variant": "secondary" }
     ]
   },
   "about": {
@@ -69,58 +69,58 @@
       "First Packaging provides flexible packaging solutions for businesses across different industries. From pouches and laminated rolls to labels and aluminium foil lids, we make packaging that works for your product and everyday use.",
       "With modern equipment and an experienced team, we handle everything from printing and lamination to coating and cutting so you can get the packaging you need in one place."
     ],
-    "button": { "label": "LEARN MORE →", "href": "#services", "variant": "primary" }
+    "button": { "label": "LEARN MORE", "href": "#services", "variant": "primary" }
   },
   "videoCta": {
     "title": ["LET'S TALK", "PACKAGING."],
-    "button": { "label": "GET A QUOTE →", "href": "#contact", "variant": "primary" }
+    "button": { "label": "GET A QUOTE", "href": "#contact", "variant": "primary" }
   },
   "services": {
     "eyebrow": "OUR SERVICES",
     "title": ["PACKAGING", "SOLUTIONS", { "text": "ACROSS", "accent": true }, "INDUSTRIES."],
     "description": "We offer a wide range of packaging materials and solutions for different business needs.",
-    "button": { "label": "EXPLORE PRODUCTS →", "href": "#contact", "variant": "secondary" },
+    "button": { "label": "EXPLORE PRODUCTS", "href": "#contact", "variant": "secondary" },
     "items": [
       {
         "num": "01",
         "title": "FLEXIBLE PACKAGING",
         "description": "Pouches, rolls and films.",
-        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+1",
+        "image": "/01.webp",
         "alt": "Flexible packaging"
       },
       {
         "num": "02",
         "title": "LABELS & STICKERS",
         "description": "Custom printed labels for your brand.",
-        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+2",
+        "image": "/02.webp",
         "alt": "Labels and stickers"
       },
       {
         "num": "03",
         "title": "ALUMINIUM FOIL LIDS",
         "description": "For food and beverage packaging.",
-        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+3",
+        "image": "/03.webp",
         "alt": "Aluminium foil lids"
       },
       {
         "num": "04",
         "title": "CUSTOM PACKAGING",
         "description": "Tailored solutions for your requirements.",
-        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+4",
+        "image": "/04.webp",
         "alt": "Custom packaging"
       },
       {
         "num": "05",
         "title": "SUSTAINABLE PACKAGING",
         "description": "Eco-friendly materials and processes.",
-        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+5",
+        "image": "/05.webp",
         "alt": "Sustainable packaging"
       },
       {
         "num": "06",
         "title": "DESIGN SUPPORT",
         "description": "Expert guidance from concept to completion.",
-        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+6",
+        "image": "/06.webp",
         "alt": "Design support"
       }
     ]
@@ -129,7 +129,7 @@
     "eyebrow": "OUR ADVANTAGE",
     "title": ["BUILT FOR", { "text": "YOUR BUSINESS.", "accent": true }],
     "image": {
-      "src": "https://placehold.co/800x1200/e9e9e9/888888?text=Industrial+Factory",
+      "src": "/lam machine.webp",
       "alt": "Industrial Factory"
     },
     "benefits": [
@@ -187,7 +187,7 @@
       "alt": "Background"
     },
     "buttons": [
-      { "label": "GET A QUOTE →", "href": "#contact", "variant": "primary" },
+      { "label": "GET A QUOTE", "href": "#contact", "variant": "primary" },
       { "label": "CONTACT US", "href": "#contact", "variant": "secondary-white" }
     ]
   },

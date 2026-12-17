@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Headline from '../components/Headline';
 import Button from '../components/Button';
 import data from '@/data.json';
@@ -212,7 +213,7 @@ export default function ServicesSection() {
                 aria-label="Previous service"
                 className="flex h-10 w-10 items-center justify-center rounded-md border border-mist bg-white text-ink transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                ←
+                <ArrowLeft className="h-5 w-5" />
               </button>
               <button
                 type="button"
@@ -221,7 +222,7 @@ export default function ServicesSection() {
                 aria-label="Next service"
                 className="flex h-10 w-10 items-center justify-center rounded-md border border-mist bg-white text-ink transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                →
+                <ArrowRight className="h-5 w-5" />
               </button>
             </div>
           </div>

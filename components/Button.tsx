@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 
 export type ButtonLink = { label: string; href: string; variant: string };
 
@@ -19,6 +20,7 @@ export default function Button({
   return (
     <a href={button.href} className={`${classFor(button.variant)} ${className}`.trim()}>
       {button.label}
+      <ArrowRight className="h-4 w-4" />
     </a>
   );
 }
