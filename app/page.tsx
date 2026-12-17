@@ -98,7 +98,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ â€” answers mirror the FAQPage structured data in layout.tsx */}
+      {/* FAQ answers mirror the FAQPage structured data in layout.tsx */}
       <section className="flex border-t border-mist max-md:flex-col" id="faq">
         <div className="w-[38%] shrink-0 border-r border-mist px-14 py-[100px] max-lg:w-[42%] max-md:w-full max-md:border-b max-md:border-r-0 max-md:px-6 max-md:pb-10 max-md:pt-16">
           <p className={`mb-7 ${EYEBROW}`}>{faq.eyebrow}</p>

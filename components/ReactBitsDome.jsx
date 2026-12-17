@@ -478,7 +478,7 @@ export default function ReactBitsDome({
       const originalImg = overlay.querySelector('img');
       if (originalImg) {
         const img = originalImg.cloneNode();
-        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        img.style.cssText = 'width:100%;height:100%;object-fit:contain;background:#ffffff;';
         animatingOverlay.appendChild(img);
       }
       overlay.remove();

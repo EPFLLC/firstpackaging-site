@@ -91,8 +91,8 @@ main.sphere-main {
   position: absolute;
   display: block;
   inset: 10px;
-  border-radius: var(--tile-radius, 12px);
-  background: var(--overlay-blur-color, #120f17);
+  border-radius: var(--tile-radius, 20%);
+  background: #ffffff;
   overflow: hidden;
   backface-visibility: hidden;
   transition: transform 300ms;
@@ -121,10 +121,15 @@ body.dg-scroll-lock {
 .item__image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   pointer-events: none;
   backface-visibility: hidden;
-  filter: var(--image-filter, none);
+  filter: var(--image-filter, grayscale(1));
+  transition: filter 0.3s ease;
+}
+
+.item__image:hover img {
+  filter: grayscale(0);
 }
 
 .viewer {
@@ -183,12 +188,15 @@ body.dg-scroll-lock {
 .viewer .enlarge img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: var(--image-filter, none);
+  object-fit: contain;
+  background: #ffffff;
+  filter: var(--image-filter, grayscale(1));
 }
 
 .sphere-root .enlarge-closing img {
-  filter: var(--image-filter, none);
+  object-fit: contain;
+  background: #ffffff;
+  filter: var(--image-filter, grayscale(1));
 }
 
 .edge-fade {

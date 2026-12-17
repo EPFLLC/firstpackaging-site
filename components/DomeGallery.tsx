@@ -10,9 +10,19 @@ const { clients } = data;
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** Fisher-Yates shuffle — returns a new shuffled array. */
+const shuffle = <T,>(arr: T[]): T[] => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
 export default function DomeGallery() {
   const images = useMemo(() => {
-    return clients.logos.map(logo => {
+    const built = clients.logos.map(logo => {
       // A real logo file (src set in data.json) is used as-is;
       // otherwise fall back to a generated text placeholder.
       if (logo.src) {
@@ -28,6 +38,8 @@ export default function DomeGallery() {
         : Buffer.from(svg).toString('base64');
       return { src: `data:image/svg+xml;base64,${base64}`, alt: `${logo.name} Logo` };
     });
+    // Randomize tile order on every mount (page reload).
+    return shuffle(built);
   }, []);
 
   return (
@@ -61,19 +73,12 @@ export default function DomeGallery() {
 
       {/* Dome — full-bleed rectangle, section background stays dark */}
       <div className="relative h-[700px] w-full bg-night max-md:h-[640px] pt-24">
-        {/*
-          grayscale is disabled on purpose: the logo tiles are pure
-          black-on-white SVGs, so grayscale(1) changes nothing visually —
-          but it makes the browser keep a filtered paint surface for all
-          175 tiles while the sphere rotates. Re-enable if color logos
-          are ever added.
-        */}
         <ReactBitsDome
           images={images}
           overlayBlurColor="#071923"
-          grayscale={false}
-          imageBorderRadius="6px"
-          openedImageBorderRadius="12px"
+          grayscale={true}
+          imageBorderRadius="20%"
+          openedImageBorderRadius="16px"
           fit={0.55}
           minRadius={500}
           dragSensitivity={18}
