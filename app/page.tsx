@@ -130,7 +130,7 @@ export default function Home() {
 
       {/* CTA Section */}
       <section
-        className="relative flex min-h-[52vh] flex-col items-center justify-center overflow-hidden bg-night px-12 py-[140px] text-center text-white max-md:px-6 max-md:py-20"
+        className="relative flex min-h-[42vh] flex-col items-center justify-center overflow-hidden bg-night px-12 py-24 text-center text-white max-md:min-h-0 max-md:px-6 max-md:py-16"
         id="contact"
       >
         <div className="absolute inset-0 opacity-[0.12]">
@@ -142,9 +142,9 @@ export default function Home() {
         </div>
         <Headline
           lines={cta.title}
-          className="relative z-10 mb-7 max-w-[900px] text-[clamp(48px,6vw,88px)] text-white"
+          className="relative z-10 mb-5 max-w-[760px] text-[clamp(36px,4.5vw,68px)] text-white"
         />
-        <p className="relative z-10 mb-12 max-w-[480px] text-[17px] leading-[1.7] text-white/60">
+        <p className="relative z-10 mb-8 max-w-[440px] text-[15px] leading-[1.7] text-white/60">
           {cta.description}
         </p>
         <div className="relative z-10 flex flex-wrap gap-4">

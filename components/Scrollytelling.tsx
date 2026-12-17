@@ -263,7 +263,7 @@ export default function Scrollytelling() {
 
       {/* ── RIGHT — sticky canvas ─────────────────────── */}
       <div
-        className="sticky top-[72px] h-[calc(100vh-72px)] w-[42%] shrink-0 overflow-hidden bg-night max-lg:w-[45%] max-md:relative max-md:top-0 max-md:h-[56vw] max-md:max-h-[420px] max-md:w-full"
+        className="sticky top-[72px] h-[calc(100vh-72px)] w-[42%] shrink-0 overflow-hidden bg-night max-lg:w-[45%] max-md:sticky max-md:bottom-0 max-md:top-auto max-md:z-10 max-md:h-[32vh] max-md:min-h-[200px] max-md:max-h-[280px] max-md:w-full"
         ref={stickyRef}
       >
         <div className="relative h-full w-full">

@@ -10,11 +10,16 @@ const { clients } = data;
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Fisher-Yates shuffle — returns a new shuffled array. */
-const shuffle = <T,>(arr: T[]): T[] => {
+/** Deterministic Fisher-Yates shuffle — same order on server and client. */
+const shuffle = <T,>(arr: T[], seed = 42): T[] => {
   const a = [...arr];
+  let s = seed;
+  const nextRand = () => {
+    s = (s * 1664525 + 1013904223) % 4294967296;
+    return s / 4294967296;
+  };
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(nextRand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;

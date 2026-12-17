@@ -150,45 +150,75 @@
     "items": [
       {
         "num": "01",
-        "title": "FLEXIBLE PACKAGING",
-        "description": "Pouches, rolls and films.",
-        "image": "/01.webp",
-        "alt": "Flexible packaging"
+        "title": "SELF-ADHESIVE STICKERS",
+        "subtitle": "Paper · BOPP · PE · PET · specialty",
+        "description": "Product identification, branding, logistics and variable information labels.",
+        "image": "/05.webp",
+        "alt": "Self-adhesive stickers"
       },
       {
         "num": "02",
-        "title": "LABELS & STICKERS",
-        "description": "Custom printed labels for your brand.",
-        "image": "/02.webp",
-        "alt": "Labels and stickers"
+        "title": "DIE-CUT LIDDING",
+        "subtitle": "Aluminium foil · peelable or weld-seal options",
+        "description": "Individual pre-cut lids for water, yogurt, juice and food cups. Seal layer must match PET, PP or PS container.",
+        "image": "/06.webp",
+        "alt": "Die-cut lidding"
       },
       {
         "num": "03",
-        "title": "ALUMINIUM FOIL LIDS",
-        "description": "For food and beverage packaging.",
-        "image": "/03.webp",
-        "alt": "Aluminium foil lids"
+        "title": "LIDDING CUT PIECE & ROLL FORM",
+        "subtitle": "Printed or plain foil and film laminates",
+        "description": "Continuous rollstock for automatic cup filling and sealing lines.",
+        "image": "/01.webp",
+        "alt": "Lidding cut piece and roll form"
       },
       {
         "num": "04",
-        "title": "CUSTOM PACKAGING",
-        "description": "Tailored solutions for your requirements.",
-        "image": "/04.webp",
-        "alt": "Custom packaging"
+        "title": "PRINTED FILMS",
+        "subtitle": "BOPP · PET · CPP · PE",
+        "description": "Wraparound labels, confectionery, bakery and snack packaging. Surface or reverse printing according to application.",
+        "image": "/01.webp",
+        "alt": "Printed films"
       },
       {
         "num": "05",
-        "title": "SUSTAINABLE PACKAGING",
-        "description": "Eco-friendly materials and processes.",
-        "image": "/05.webp",
-        "alt": "Sustainable packaging"
+        "title": "LAMINATED FILMS",
+        "subtitle": "PET/PE · BOPP/CPP · PET/AL/PE",
+        "description": "Multilayer rollstock for dry foods, frozen foods, powders and personal care. Barrier and sealing layers selected for the product.",
+        "image": "/02.webp",
+        "alt": "Laminated films"
       },
       {
         "num": "06",
-        "title": "DESIGN SUPPORT",
-        "description": "Expert guidance from concept to completion.",
-        "image": "/06.webp",
-        "alt": "Design support"
+        "title": "FLEXIBLE POUCHES",
+        "subtitle": "Stand-up · zipper · flat-bottom · spout · three-side seal",
+        "description": "Retail and refill packaging for food, powders and liquids.",
+        "image": "/03.webp",
+        "alt": "Flexible pouches"
+      },
+      {
+        "num": "07",
+        "title": "SHRINK SLEEVES",
+        "subtitle": "PETG · PVC · OPS",
+        "description": "Full-body decoration, partial sleeves and tamper-evident bands for bottles and containers.",
+        "image": "/04.webp",
+        "alt": "Shrink sleeves"
+      },
+      {
+        "num": "08",
+        "title": "STRETCH FILM",
+        "subtitle": "Hand · machine · jumbo · pre-stretched",
+        "description": "Pallet wrapping, load containment and warehouse handling. Clear or colored options subject to sourcing.",
+        "image": "/02.webp",
+        "alt": "Stretch film"
+      },
+      {
+        "num": "09",
+        "title": "PE SHRINK FILM",
+        "subtitle": "LDPE-based · plain or printed",
+        "description": "Bottle bundles, beverage multipacks, cartons and industrial protective wrapping.",
+        "image": "/03.webp",
+        "alt": "PE shrink film"
       }
     ]
   },

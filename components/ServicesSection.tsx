@@ -161,11 +161,11 @@ export default function ServicesSection() {
           >
             <div
               ref={trackRef}
-              className="flex gap-6 px-10 pr-24 will-change-transform max-md:px-6 max-md:pr-12"
+              className="flex gap-6 px-10 pr-24 will-change-transform max-md:grid max-md:w-full max-md:grid-cols-1 max-md:gap-10 max-md:px-6 max-md:pr-6"
             >
               {services.items.map((item) => (
                 <article
-                  className="group w-[270px] shrink-0 max-lg:w-[250px] max-md:w-[240px]"
+                  className="group w-[270px] shrink-0 max-lg:w-[250px] max-md:w-full"
                   key={item.num}
                 >
                   <div className="mb-5 aspect-[3/4] w-full overflow-hidden bg-mist">
@@ -178,9 +178,14 @@ export default function ServicesSection() {
                   <p className="mb-2 font-body text-[11px] font-bold uppercase tracking-[0.1em] text-primary">
                     {item.num}
                   </p>
-                  <h3 className="mb-2.5 text-xl leading-[1.1] text-ink">
+                  <h3 className="mb-1.5 text-xl leading-[1.1] text-ink">
                     {item.title}
                   </h3>
+                  {item.subtitle && (
+                    <p className="mb-2 font-body text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
+                      {item.subtitle}
+                    </p>
+                  )}
                   <p className="text-sm leading-[1.5] text-muted">
                     {item.description}
                   </p>
@@ -190,7 +195,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Progress indicator & Previous/Next controls */}
-          <div className="mt-8 flex items-center justify-between gap-6 px-10 max-md:px-6">
+          <div className="mt-8 flex items-center justify-between gap-6 px-10 max-md:hidden">
             <div
               className="h-[2px] flex-1 overflow-hidden bg-mist"
               role="progressbar"
