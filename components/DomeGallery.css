@@ -62,6 +62,9 @@ main.sphere-main {
 }
 
 .overlay--blur {
+  /* NOTE: backdrop-filter makes the compositor re-capture and re-blur the
+     rotating dome behind this element on every frame — the single biggest
+     per-frame rendering cost of this section. Keep the radius small. */
   -webkit-mask-image: radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, #120F17) 90%);
   mask-image: radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, #120F17) 90%);
   backdrop-filter: blur(3px);

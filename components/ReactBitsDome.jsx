@@ -124,7 +124,9 @@ export default function ReactBitsDome({
   openedImageHeight = '400px',
   imageBorderRadius = '30px',
   openedImageBorderRadius = '30px',
-  grayscale = true
+  grayscale = true,
+  autoRotate = true,
+  autoRotateSpeed = 3
 }) {
   const rootRef = useRef(null);
   const mainRef = useRef(null);
@@ -160,14 +162,21 @@ export default function ReactBitsDome({
 
   const items = useMemo(() => buildItems(images, segments), [images, segments]);
 
+  const lockedRadiusRef = useRef(null);
+
   const applyTransform = (xDeg, yDeg) => {
     const el = sphereRef.current;
-    if (el) {
-      el.style.transform = `translateZ(calc(var(--radius) * -1)) rotateX(${xDeg}deg) rotateY(${yDeg}deg)`;
-    }
+    if (!el) return;
+    // Hot path (drag / inertia / auto-rotate run every frame): the depth
+    // offset is resolved to plain px on resize instead of re-substituting
+    // var()/calc() 60×/s, and angles are kept to 3 decimals so the
+    // compositor doesn't re-rasterize over float noise.
+    const depth =
+      lockedRadiusRef.current != null
+        ? `translateZ(-${lockedRadiusRef.current}px)`
+        : 'translateZ(calc(var(--radius) * -1))';
+    el.style.transform = `${depth} rotateX(${xDeg.toFixed(3)}deg) rotateY(${yDeg.toFixed(3)}deg)`;
   };
-
-  const lockedRadiusRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -256,6 +265,83 @@ export default function ReactBitsDome({
   useEffect(() => {
     applyTransform(rotationRef.current.x, rotationRef.current.y);
   }, []);
+
+  /* ── Auto-rotation ───────────────────────────────────────
+   * Spins the dome slowly (autoRotateSpeed deg/s ≈ 60s per
+   * revolution by default). Pauses while dragging, while inertia
+   * is running, while the lightbox is open, when the section is
+   * off-screen, and for prefers-reduced-motion. Resumes a few
+   * seconds after the visitor's last interaction.
+   */
+  useEffect(() => {
+    if (!autoRotate) return;
+    const root = rootRef.current;
+    if (!root) return;
+
+    const RESUME_AFTER_MS = 3000;
+    const RAMP_MS = 800;
+    let rafId = 0;
+    let prevTs = null;
+    let spinStartTs = null;
+    let inView = true;
+    let reducedMotion = false;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion = motionQuery.matches;
+    const onMotionChange = e => {
+      reducedMotion = e.matches;
+    };
+    motionQuery.addEventListener('change', onMotionChange);
+
+    const observer = new IntersectionObserver(
+      entries => {
+        inView = entries[0].isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(root);
+
+    const step = ts => {
+      rafId = requestAnimationFrame(step);
+      if (prevTs === null) {
+        prevTs = ts;
+        return;
+      }
+      // clamp so a backgrounded tab doesn't jump the rotation
+      const dt = Math.min((ts - prevTs) / 1000, 0.1);
+      prevTs = ts;
+
+      const paused =
+        reducedMotion ||
+        !inView ||
+        draggingRef.current ||
+        openingRef.current ||
+        inertiaRAF.current ||
+        root.getAttribute('data-enlarging') === 'true' ||
+        performance.now() - lastDragEndAt.current < RESUME_AFTER_MS;
+      if (paused) {
+        // any pause resets the ramp so the next start eases in again
+        spinStartTs = null;
+        return;
+      }
+
+      // ease in from standstill → full speed over RAMP_MS after every
+      // pause, so the dome never snaps into motion
+      if (spinStartTs === null) spinStartTs = ts;
+      const ramp = Math.min(1, (ts - spinStartTs) / RAMP_MS);
+
+      const y = wrapAngleSigned(rotationRef.current.y + autoRotateSpeed * ramp * dt);
+      rotationRef.current = { x: rotationRef.current.x, y };
+      applyTransform(rotationRef.current.x, y);
+    };
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      motionQuery.removeEventListener('change', onMotionChange);
+    };
+  }, [autoRotate, autoRotateSpeed]);
 
   const stopInertia = useCallback(() => {
     if (inertiaRAF.current) {

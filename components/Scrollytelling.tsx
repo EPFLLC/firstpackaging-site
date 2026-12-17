@@ -1,7 +1,15 @@
 "use client";
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import Headline from './Headline';
+import Button from './Button';
+import data from '@/data.json';
 
 const TOTAL_FRAMES = 240;
+const { hero, about, videoCta } = data;
+
+/** shared eyebrow typography (margin is set per instance) */
+const EYEBROW =
+  'font-body text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.14em] text-muted';
 
 export default function Scrollytelling() {
   const canvasRef      = useRef<HTMLCanvasElement>(null);
@@ -154,12 +162,16 @@ export default function Scrollytelling() {
         drawFrame(frameIdx);
       }
 
-      // CTA overlay — toggled through the `.visible` class so the button
+      // Final-frame CTA: reveal it through Tailwind utilities so the button
       // actually receives pointer events once shown.
       const showCta = progress > 0.92;
       if (showCta !== ctaVisibleRef.current) {
         ctaVisibleRef.current = showCta;
-        ctaRef.current?.classList.toggle('visible', showCta);
+        const el = ctaRef.current;
+        if (el) {
+          el.classList.toggle('opacity-100', showCta);
+          el.classList.toggle('pointer-events-auto', showCta);
+        }
       }
     };
 
@@ -179,69 +191,93 @@ export default function Scrollytelling() {
   }, [drawFrame]);
 
   return (
-    <div className="scrollytelling-container" ref={containerRef}>
+    <div className="relative flex w-full max-md:flex-col" ref={containerRef}>
 
       {/* ── LEFT — scrolling copy ─────────────────────── */}
-      <div className="scroll-left">
+      <div className="flex w-[58%] flex-col max-lg:w-[55%] max-md:w-full">
 
         {/* HERO */}
-        <section className="hero-section" id="home">
-          <div className="bg-text" aria-hidden>FIRST</div>
-          <div className="hero-content">
-            <p className="eyebrow">
-              RELIABLE PACKAGING SOLUTIONS<br/>
-              FOR A WIDE RANGE OF INDUSTRIES.
+        <section
+          className="relative flex min-h-[calc(100vh-72px)] flex-col justify-center overflow-hidden px-14 pb-16 pt-20 max-md:min-h-auto max-md:px-6 max-md:pb-12 max-md:pt-[60px]"
+          id="home"
+        >
+          <div aria-hidden className="pointer-events-none absolute left-[-4%] top-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[28vw] leading-none text-ink opacity-[0.04] max-md:text-[50vw]">
+            {hero.ghost}
+          </div>
+
+          <div className="relative z-10">
+            <Headline
+              lines={hero.eyebrow}
+              as="p"
+              className={`mb-7 ${EYEBROW}`}
+            />
+            <Headline
+              lines={hero.title}
+              as="h1"
+              className="mb-7 text-[clamp(56px,6vw,88px)] text-ink"
+            />
+            <p className="mb-10 max-w-[440px] text-base leading-[1.7] text-soft">
+              {hero.description}
             </p>
-            <h1 className="hero-title">
-              ONE STOP FOR<br/>
-              <span className="text-blue">INDUSTRIAL</span><br/>
-              PACKAGING.
-            </h1>
-            <p className="hero-desc">
-              From flexible pouches and laminated rolls to labels
-              and aluminium foil lids, we provide packaging
-              solutions that work for your product and industry.
-            </p>
-            <div className="button-group">
-              <button className="btn-primary">OUR SOLUTIONS →</button>
-              <button className="btn-secondary">GET A QUOTE →</button>
+            <div className="flex flex-wrap gap-4">
+              {hero.buttons.map(button => (
+                <Button button={button} key={button.label} />
+              ))}
             </div>
           </div>
-         
         </section>
 
         {/* ABOUT */}
-        <section className="about-section" id="about">
-          <div className="bg-text" aria-hidden>PKG</div>
-          <div className="about-content">
-            <p className="eyebrow">ABOUT US</p>
-            <h2 className="about-title">
-              ABOUT <span className="text-blue">US</span>
-            </h2>
-            <p className="about-desc">
-              First Packaging provides flexible packaging solutions
-              for businesses across different industries. From pouches
-              and laminated rolls to labels and aluminium foil lids,
-              we make packaging that works for your product and
-              everyday use.<br/><br/>
-              With modern equipment and an experienced team, we
-              handle everything from printing and lamination to
-              coating and cutting so you can get the packaging you
-              need in one place.
+        <section
+          className="relative flex min-h-screen flex-col justify-center overflow-hidden border-t border-mist px-14 pb-20 pt-[100px] max-md:px-6 max-md:py-16"
+          id="about"
+        >
+          <div aria-hidden className="pointer-events-none absolute left-[-4%] top-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[28vw] leading-none text-ink opacity-[0.04] max-md:text-[50vw]">
+            {about.ghost}
+          </div>
+
+          <div className="relative z-10">
+            <p className={`mb-7 ${EYEBROW}`}>{about.eyebrow}</p>
+            <Headline
+              lines={about.title}
+              className="mb-8 text-[clamp(56px,6vw,88px)]"
+            />
+            <p className="mb-10 max-w-[440px] text-base leading-[1.8] text-soft">
+              {about.paragraphs.map((paragraph, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && (
+                    <>
+                      <br />
+                      <br />
+                    </>
+                  )}
+                  {paragraph}
+                </React.Fragment>
+              ))}
             </p>
-            <button className="btn-primary">LEARN MORE →</button>
+            <Button button={about.button} />
           </div>
         </section>
 
       </div>
 
       {/* ── RIGHT — sticky canvas ─────────────────────── */}
-      <div className="sticky-right" ref={stickyRef}>
-        <div className="video-container">
-          <canvas ref={canvasRef} className="video-canvas" />
-          <div className="video-cta" ref={ctaRef}>
-            <h3>LET&apos;S TALK<br/>PACKAGING.</h3>
-            <button className="btn-primary">GET A QUOTE →</button>
+      <div
+        className="sticky top-[72px] h-[calc(100vh-72px)] w-[42%] shrink-0 overflow-hidden bg-night max-lg:w-[45%] max-md:relative max-md:top-0 max-md:h-[56vw] max-md:max-h-[420px] max-md:w-full"
+        ref={stickyRef}
+      >
+        <div className="relative h-full w-full">
+          <canvas ref={canvasRef} className="block h-full w-full" />
+          <div
+            className="absolute bottom-8 right-8 flex min-w-[220px] flex-col items-start gap-5 bg-[rgba(5,5,5,0.88)] px-8 py-7 text-white opacity-0 pointer-events-none backdrop-blur-[4px] transition-[opacity] duration-500 ease"
+            ref={ctaRef}
+          >
+            <Headline
+              lines={videoCta.title}
+              as="h3"
+              className="text-[28px] leading-[1.05] text-white"
+            />
+            <Button button={videoCta.button} />
           </div>
         </div>
       </div>

@@ -1,0 +1,223 @@
+{
+  "site": {
+    "name": "First Packaging",
+    "url": "https://firstpackagingoman.com",
+    "email": "info@firstpackaging.com",
+    "phone": "+971 XX XXX XXXX",
+    "address": "UAE, Abu Dhabi",
+    "operations": ["Oman", "KSA", "UAE", "China"],
+    "logo": "/logo.svg",
+    "logomark": "/logomark.svg",
+    "copyright": "© 2026 First Packaging. All rights reserved."
+  },
+  "meta": {
+    "title": {
+      "default": "First Packaging | Industrial & Flexible Packaging Solutions",
+      "template": "%s | First Packaging"
+    },
+    "description": "First Packaging provides flexible packaging, labels & stickers, aluminium foil lids, and custom sustainable packaging solutions for businesses across food, beverage, healthcare, and industrial sectors.",
+    "keywords": [
+      "First Packaging",
+      "First Packaging Oman",
+      "industrial packaging",
+      "flexible packaging",
+      "custom packaging",
+      "labels and stickers",
+      "aluminium foil lids",
+      "sustainable packaging",
+      "packaging solutions Oman"
+    ],
+    "openGraph": {
+      "title": "First Packaging | Industrial & Flexible Packaging Solutions",
+      "description": "Innovative and reliable flexible packaging, labels, aluminium foil lids, and custom sustainable packaging solutions across industries.",
+      "image": {
+        "url": "/logo.svg",
+        "width": 1200,
+        "height": 630,
+        "alt": "First Packaging Logo"
+      }
+    },
+    "twitter": {
+      "title": "First Packaging | Industrial & Flexible Packaging Solutions",
+      "description": "Innovative and reliable flexible packaging, labels, aluminium foil lids, and custom sustainable packaging solutions."
+    }
+  },
+  "nav": {
+    "links": [
+      { "href": "#home", "label": "HOME" },
+      { "href": "#about", "label": "ABOUT US" },
+      { "href": "#services", "label": "SERVICES" },
+      { "href": "#contact", "label": "CONTACT" }
+    ],
+    "quote": { "label": "GET A QUOTE →", "href": "#contact" }
+  },
+  "hero": {
+    "ghost": "FIRST",
+    "eyebrow": ["RELIABLE PACKAGING SOLUTIONS", "FOR A WIDE RANGE OF INDUSTRIES."],
+    "title": ["ONE STOP FOR", { "text": "INDUSTRIAL", "accent": true }, "PACKAGING."],
+    "description": "From flexible pouches and laminated rolls to labels and aluminium foil lids, we provide packaging solutions that work for your product and industry.",
+    "buttons": [
+      { "label": "OUR SOLUTIONS →", "href": "#services", "variant": "primary" },
+      { "label": "GET A QUOTE →", "href": "#contact", "variant": "secondary" }
+    ]
+  },
+  "about": {
+    "ghost": "PKG",
+    "eyebrow": "ABOUT US",
+    "title": ["ABOUT", { "text": "US", "accent": true }],
+    "paragraphs": [
+      "First Packaging provides flexible packaging solutions for businesses across different industries. From pouches and laminated rolls to labels and aluminium foil lids, we make packaging that works for your product and everyday use.",
+      "With modern equipment and an experienced team, we handle everything from printing and lamination to coating and cutting so you can get the packaging you need in one place."
+    ],
+    "button": { "label": "LEARN MORE →", "href": "#services", "variant": "primary" }
+  },
+  "videoCta": {
+    "title": ["LET'S TALK", "PACKAGING."],
+    "button": { "label": "GET A QUOTE →", "href": "#contact", "variant": "primary" }
+  },
+  "services": {
+    "eyebrow": "OUR SERVICES",
+    "title": ["PACKAGING", "SOLUTIONS", { "text": "ACROSS", "accent": true }, "INDUSTRIES."],
+    "description": "We offer a wide range of packaging materials and solutions for different business needs.",
+    "button": { "label": "EXPLORE PRODUCTS →", "href": "#contact", "variant": "secondary" },
+    "items": [
+      {
+        "num": "01",
+        "title": "FLEXIBLE PACKAGING",
+        "description": "Pouches, rolls and films.",
+        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+1",
+        "alt": "Flexible packaging"
+      },
+      {
+        "num": "02",
+        "title": "LABELS & STICKERS",
+        "description": "Custom printed labels for your brand.",
+        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+2",
+        "alt": "Labels and stickers"
+      },
+      {
+        "num": "03",
+        "title": "ALUMINIUM FOIL LIDS",
+        "description": "For food and beverage packaging.",
+        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+3",
+        "alt": "Aluminium foil lids"
+      },
+      {
+        "num": "04",
+        "title": "CUSTOM PACKAGING",
+        "description": "Tailored solutions for your requirements.",
+        "image": "https://placehold.co/400x533/e9e9e9/888888?text=Product+4",
+        "alt": "Custom packaging"
+      }
+    ]
+  },
+  "whyUs": {
+    "eyebrow": "OUR ADVANTAGE",
+    "title": ["BUILT FOR", { "text": "YOUR BUSINESS.", "accent": true }],
+    "image": {
+      "src": "https://placehold.co/800x1200/e9e9e9/888888?text=Industrial+Factory",
+      "alt": "Industrial Factory"
+    },
+    "benefits": [
+      { "num": "01", "title": "CONSISTENT QUALITY", "description": "Reliable materials and precise production." },
+      { "num": "02", "title": "CUSTOM SOLUTIONS", "description": "Packaging tailored to your requirements." },
+      { "num": "03", "title": "MODERN EQUIPMENT", "description": "Advanced printing and lamination technology." },
+      { "num": "04", "title": "ON-TIME DELIVERY", "description": "A team you can count on." }
+    ],
+    "kpis": [
+      { "value": "10+", "label": "YEARS EXPERIENCE" },
+      { "value": "500+", "label": "CLIENTS" },
+      { "value": "1000+", "label": "PACKAGING SOLUTIONS" }
+    ]
+  },
+  "clients": {
+    "eyebrow": "OUR CLIENTS",
+    "title": ["TRUSTED BY", ["LEADING ", { "text": "BRANDS.", "accent": true }]],
+    "tagline": ["Drag to explore the brands", "that trust First Packaging."],
+    "logos": [
+      { "name": "Nestlé", "src": "", "type": "svg" },
+      { "name": "PepsiCo", "src": "", "type": "svg" },
+      { "name": "Danone", "src": "", "type": "svg" },
+      { "name": "P&G", "src": "", "type": "svg" },
+      { "name": "Coca-Cola", "src": "", "type": "svg" },
+      { "name": "Unilever", "src": "", "type": "svg" },
+      { "name": "Mondelez", "src": "", "type": "svg" },
+      { "name": "L'Oréal", "src": "", "type": "svg" },
+      { "name": "Kraft Heinz", "src": "", "type": "svg" },
+      { "name": "Colgate", "src": "", "type": "svg" }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": ["COMMON", { "text": "QUESTIONS.", "accent": true }],
+    "items": [
+      {
+        "question": "What packaging solutions does First Packaging provide?",
+        "answer": "First Packaging provides flexible packaging, labels and stickers, aluminium foil lids, custom packaging, and sustainable packaging options for businesses across food, beverage, healthcare, and industrial sectors."
+      },
+      {
+        "question": "Does First Packaging offer custom and sustainable packaging?",
+        "answer": "Yes. First Packaging designs and manufactures custom packaging tailored to product specifications, including eco-friendly and sustainable material options."
+      },
+      {
+        "question": "How can I request a quote from First Packaging?",
+        "answer": "You can request a quote by clicking Get a Quote on firstpackagingoman.com or emailing info@firstpackaging.com."
+      }
+    ]
+  },
+  "cta": {
+    "title": ["LET'S BUILD THE RIGHT", "PACKAGING FOR", { "text": "YOUR BUSINESS.", "accent": true }],
+    "description": "Get in touch with our team for product details, samples or a custom quote.",
+    "image": {
+      "src": "https://placehold.co/1920x1080/071923/222222?text=Background",
+      "alt": "Background"
+    },
+    "buttons": [
+      { "label": "GET A QUOTE →", "href": "#contact", "variant": "primary" },
+      { "label": "CONTACT US", "href": "#contact", "variant": "secondary-white" }
+    ]
+  },
+  "footer": {
+    "blurb": "Your partner for innovative and reliable packaging solutions across industries.",
+    "socials": [
+      { "label": "LinkedIn", "href": "#" },
+      { "label": "Instagram", "href": "#" },
+      { "label": "YouTube", "href": "#" }
+    ],
+    "columns": [
+      {
+        "title": "QUICK LINKS",
+        "links": [
+          { "label": "Home", "href": "#home" },
+          { "label": "About Us", "href": "#about" },
+          { "label": "Services", "href": "#services" },
+          { "label": "Products", "href": "#services" },
+          { "label": "FAQ", "href": "#faq" },
+          { "label": "Contact", "href": "#contact" }
+        ]
+      },
+      {
+        "title": "OUR PRODUCTS",
+        "links": [
+          { "label": "Flexible Packaging", "href": "#services" },
+          { "label": "Labels & Stickers", "href": "#services" },
+          { "label": "Aluminium Foil Lids", "href": "#services" },
+          { "label": "Custom Packaging", "href": "#services" },
+          { "label": "Sustainable Options", "href": "#services" }
+        ]
+      },
+      {
+        "title": "CONTACT US",
+        "links": [
+          { "label": "Sohar, Oman", "href": "" },
+          { "label": "info@firstpackagingoman.com", "href": "mailto:info@firstpackagingoman.com" },
+          { "label": "+971 XX XXX XXXX", "href": "tel:+971XXXXXXXXX" }
+        ]
+      }
+    ],
+    "legal": [
+      { "label": "Privacy Policy", "href": "#" },
+      { "label": "Terms of Service", "href": "#" }
+    ]
+  }
+}

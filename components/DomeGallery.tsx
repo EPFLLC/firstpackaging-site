@@ -1,96 +1,77 @@
 "use client";
 import React, { useMemo } from 'react';
 import ReactBitsDome from './ReactBitsDome';
+import Headline from './Headline';
+import data from '@/data.json';
 
-const clients = [
-  "Nestlé", "PepsiCo", "Danone", "P&G", "Coca-Cola",
-  "Unilever", "Mondelez", "L'Oréal", "Kraft Heinz", "Colgate"
-];
+const { clients } = data;
+
+/** Escape text before interpolating it into the generated SVG/XML. */
+const escapeXml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export default function DomeGallery() {
   const images = useMemo(() => {
-    return clients.map(client => {
+    return clients.logos.map(logo => {
+      // A real logo file (src set in data.json) is used as-is;
+      // otherwise fall back to a generated text placeholder.
+      if (logo.src) {
+        return { src: logo.src, alt: `${logo.name} Logo` };
+      }
+
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
         <rect width="600" height="400" fill="#FFFFFF"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="72" fill="#050505">${client}</text>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="72" fill="#050505">${escapeXml(logo.name)}</text>
       </svg>`;
       const base64 = typeof window !== 'undefined'
         ? window.btoa(unescape(encodeURIComponent(svg)))
         : Buffer.from(svg).toString('base64');
-      return { src: `data:image/svg+xml;base64,${base64}`, alt: `${client} Logo` };
+      return { src: `data:image/svg+xml;base64,${base64}`, alt: `${logo.name} Logo` };
     });
   }, []);
 
   return (
-    <section
-      id="clients"
-      style={{
-        padding: '120px 0 0 0',
-        borderTop: '1px solid var(--light-gray)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        overflow: 'hidden',
-        background: 'var(--bg-color)',
-      }}
-    >
-      {/* Heading row */}
-      <div style={{
-        width: '100%',
-        maxWidth: '1400px',
-        padding: '0 48px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-end',
-        marginBottom: '64px',
-      }}>
-        <div>
-          <p style={{
-            fontFamily: 'var(--font-body)',
-            fontWeight: 600,
-            fontSize: '12px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            marginBottom: '16px',
-            color: '#888',
-          }}>OUR CLIENTS</p>
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(56px, 7vw, 96px)',
-            lineHeight: '0.95',
-            textTransform: 'uppercase',
-            color: 'var(--black)',
-          }}>
-            TRUSTED BY<br />LEADING{' '}
-            <span style={{ color: 'var(--primary-blue)' }}>BRANDS.</span>
-          </h2>
+    <section id="clients" className="relative overflow-hidden bg-night pt-8">
+      {/*
+        Heading — overlaid on top of the dome. pointer-events-none so
+        drags pass through to the sphere. The veil is deliberately light
+        (only strong directly behind the text, fading out well above the
+        dome's midpoint) and legibility comes from text-shadow — so the
+        sphere stays fully visible. z-10 sits above the dome's
+        vignette/edge-fades (z 3–5) but below the lightbox (z 20).
+      */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-linear-to-b from-night via-night/60 via-65% to-night/0 pb-6 pt-[48px] max-md:pb-4">
+        <div className="mx-auto flex w-full max-w-[1400px] items-end justify-between px-12 max-md:flex-col max-md:items-start max-md:gap-5 max-md:px-6">
+          <div>
+            <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.1em] text-faint">
+              {clients.eyebrow}
+            </p>
+            <Headline
+              lines={clients.title}
+              className="text-[clamp(56px,7vw,96px)] leading-[0.95] text-white [text-shadow:0_2px_22px_rgba(7,25,35,0.95)]"
+            />
+          </div>
+          <Headline
+            lines={clients.tagline}
+            as="p"
+            className="max-w-[280px] pb-2 text-right text-[15px] leading-[1.6] text-white/75 [text-shadow:0_1px_12px_rgba(7,25,35,0.95)] max-md:text-left"
+          />
         </div>
-        <p style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: '15px',
-          color: '#666',
-          maxWidth: '280px',
-          lineHeight: '1.6',
-          textAlign: 'right',
-          paddingBottom: '8px',
-        }}>
-          Drag to explore the brands<br />that trust First Packaging.
-        </p>
       </div>
 
-      {/* Dome — full-width, tall, oval clip */}
-      <div style={{
-        width: '100%',
-        height: '600px',
-        position: 'relative',
-        /* clip the dome shape from the bottom */
-        clipPath: 'ellipse(54% 100% at 50% 100%)',
-        background: 'var(--secondary-dark)',
-      }}>
+      {/* Dome — full-bleed rectangle, section background stays dark */}
+      <div className="relative h-[700px] w-full bg-night max-md:h-[640px] pt-24">
+        {/*
+          grayscale is disabled on purpose: the logo tiles are pure
+          black-on-white SVGs, so grayscale(1) changes nothing visually —
+          but it makes the browser keep a filtered paint surface for all
+          175 tiles while the sphere rotates. Re-enable if color logos
+          are ever added.
+        */}
         <ReactBitsDome
           images={images}
           overlayBlurColor="#071923"
-          grayscale={true}
+          grayscale={false}
           imageBorderRadius="6px"
           openedImageBorderRadius="12px"
           fit={0.55}
