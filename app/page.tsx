@@ -72,7 +72,7 @@ export default function Home() {
         </div>
 
         {/* Countries we operate in */}
-        <div className="flex w-full gap-10 border-t border-mist px-14 py-16 max-md:flex-col-reverse max-md:px-6 max-md:py-12"><div className="flex w-1/3 flex-col justify-center max-md:w-full">
+        <div className="flex w-full gap-10 border-t border-mist px-14 py-16 max-md:flex-col max-md:px-6 max-md:py-12"><div className="flex w-1/3 flex-col justify-center max-md:w-full">
           <p className={`mb-4 ${EYEBROW}`}>Global Presence</p>
           <Headline
             lines={["Countries of Operations"]}
@@ -156,8 +156,8 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-mist bg-white px-12 pb-10 pt-20 text-ink max-md:px-6 max-md:pb-8 max-md:pt-16">
-        <div className="mb-[72px] flex justify-between gap-12 max-md:flex-col">
-          <div className="max-w-[280px]">
+        <div className="mb-[72px] flex justify-between gap-12 max-md:mb-12 max-md:flex-col max-md:gap-10">
+          <div className="max-w-[280px] max-md:max-w-full">
             <a
               href="#home"
               aria-label={`${site.name} Home`}
@@ -179,7 +179,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex gap-16 max-md:flex-wrap max-md:gap-10">
+          <div className="flex gap-16 max-md:grid max-md:grid-cols-2 max-md:gap-8">
             {footer.columns.map(column => (
               <div key={column.title}>
                 <h4 className="mb-6 font-body text-[11px] font-bold uppercase tracking-[0.12em] text-ink">
@@ -209,7 +209,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-mist pt-7">
+        <div className="flex items-center justify-between border-t border-mist pt-7 max-md:flex-col max-md:items-start max-md:gap-4">
           <div className="flex items-center gap-2.5">
             <img
               src={site.logomark}
