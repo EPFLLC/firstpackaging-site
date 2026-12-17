@@ -1,6 +1,5 @@
 "use client";
 import React, { useMemo } from 'react';
-// @ts-ignore
 import ReactBitsDome from './ReactBitsDome';
 
 const clients = [

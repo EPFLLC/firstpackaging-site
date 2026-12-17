@@ -585,6 +585,19 @@ export default function ReactBitsDome({
     [openItemFromElement]
   );
 
+  // Tiles are focusable (role="button" + tabIndex), so they must also
+  // respond to Enter / Space like a real button.
+  const onTileKeyDown = useCallback(
+    e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (draggingRef.current || movedRef.current || openingRef.current) return;
+      if (performance.now() - lastDragEndAt.current < 80) return;
+      openItemFromElement(e.currentTarget);
+    },
+    [openItemFromElement]
+  );
+
   useEffect(() => {
     return () => {
       document.body.classList.remove('dg-scroll-lock');
@@ -630,6 +643,7 @@ export default function ReactBitsDome({
                   aria-label={it.alt || 'Open image'}
                   onClick={onTileClick}
                   onPointerUp={onTilePointerUp}
+                  onKeyDown={onTileKeyDown}
                 >
                   <img src={it.src} draggable={false} alt={it.alt} />
                 </div>

@@ -105,6 +105,16 @@ main.sphere-main {
   outline: none;
 }
 
+.item__image:focus-visible {
+  outline: 2px solid var(--primary-blue, #16a7d8);
+  outline-offset: 2px;
+}
+
+/* Page must not scroll behind the open lightbox */
+body.dg-scroll-lock {
+  overflow: hidden;
+}
+
 .item__image img {
   width: 100%;
   height: 100%;

@@ -9,7 +9,11 @@ export default function Scrollytelling() {
   const stickyRef      = useRef<HTMLDivElement>(null);
   const imagesRef      = useRef<HTMLImageElement[]>([]);
   const currentFrameRef = useRef(-1);   // -1 = nothing drawn yet
+  const desiredFrameRef = useRef(0);    // frame we *want* on screen right now
   const loadedRef      = useRef(0);
+  const ctaRef         = useRef<HTMLDivElement>(null);
+  const ctaVisibleRef  = useRef(false);
+  const rafRef         = useRef<number | null>(null);
   const [firstLoaded, setFirstLoaded] = useState(false);
 
   /* ── Stable drawFrame ─────────────────────────────────── */
@@ -51,26 +55,59 @@ export default function Scrollytelling() {
     const newImages: HTMLImageElement[] = [];
     let loadedCount = 0;
 
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const img = new Image();
-      img.src = `/vid-frames/firstpackagingoman-${i.toString().padStart(3, '0')}.jpg`;
-      newImages.push(img);
-      img.onload = () => {
-        if (!isActive) return;
-        loadedCount += 1;
-        loadedRef.current = loadedCount;
-        if (i === 1) {
-          setFirstLoaded(true); // triggers size + draw below
-        }
-      };
-    }
-    
+    // Create every slot up front so scrolling never hits an empty index.
+    for (let i = 0; i < TOTAL_FRAMES; i++) newImages.push(new Image());
     imagesRef.current = newImages;
+
+    const urlFor = (n: number) =>
+      `/vid-frames/firstpackagingoman-${n.toString().padStart(3, '0')}.jpg`;
+
+    const onLoaded = () => {
+      if (!isActive) return;
+      loadedCount += 1;
+      loadedRef.current = loadedCount;
+      // Draw whatever frame the scrollbar currently asks for — it may have
+      // been skipped while this image was still in flight.
+      drawFrame(desiredFrameRef.current);
+    };
+
+    // Frame 1 is what the visitor sees before scrolling: load it first,
+    // at high priority, and never let a failed request block the canvas.
+    const first = newImages[0];
+    first.decoding = 'async';
+    first.setAttribute('fetchpriority', 'high');
+    first.onload = () => {
+      onLoaded();
+      if (isActive) setFirstLoaded(true);
+    };
+    first.onerror = () => {
+      if (isActive) setFirstLoaded(true);
+    };
+    first.src = urlFor(1);
+
+    // Everything else loads once the browser is idle so first paint isn't
+    // competing with ~7 MB of JPEG requests.
+    const loadRest = () => {
+      if (!isActive) return;
+      for (let i = 2; i <= TOTAL_FRAMES; i++) {
+        const img = newImages[i - 1];
+        img.decoding = 'async';
+        img.onload = onLoaded;
+        img.src = urlFor(i);
+      }
+    };
+
+    const hasIdleCallback = typeof window.requestIdleCallback === 'function';
+    const idleId = hasIdleCallback
+      ? window.requestIdleCallback(loadRest, { timeout: 2000 })
+      : window.setTimeout(loadRest, 200);
 
     return () => {
       isActive = false;
+      if (hasIdleCallback) window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
     };
-  }, []);
+  }, [drawFrame]);
 
   /* ── Size canvas + draw frame 0 once first image loads ── */
   useEffect(() => {
@@ -98,9 +135,10 @@ export default function Scrollytelling() {
     return () => ro.disconnect();
   }, [drawFrame]);
 
-  /* ── Scroll → scrub frames ───────────────────────────── */
+  /* ── Scroll → scrub frames (rAF-throttled) ───────────── */
   useEffect(() => {
-    const handleScroll = () => {
+    const update = () => {
+      rafRef.current = null;
       const container = containerRef.current;
       const canvas    = canvasRef.current;
       if (!container || !canvas) return;
@@ -111,17 +149,33 @@ export default function Scrollytelling() {
       const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
       const frameIdx = Math.min(TOTAL_FRAMES - 1, Math.floor(progress * TOTAL_FRAMES));
 
+      desiredFrameRef.current = frameIdx;
       if (frameIdx !== currentFrameRef.current) {
         drawFrame(frameIdx);
       }
 
-      // CTA overlay
-      const cta = document.querySelector<HTMLElement>('.video-cta');
-      if (cta) cta.style.opacity = progress > 0.92 ? '1' : '0';
+      // CTA overlay — toggled through the `.visible` class so the button
+      // actually receives pointer events once shown.
+      const showCta = progress > 0.92;
+      if (showCta !== ctaVisibleRef.current) {
+        ctaVisibleRef.current = showCta;
+        ctaRef.current?.classList.toggle('visible', showCta);
+      }
     };
 
+    const handleScroll = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(update);
+    };
+
+    update();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
   }, [drawFrame]);
 
   return (
@@ -185,11 +239,8 @@ export default function Scrollytelling() {
       <div className="sticky-right" ref={stickyRef}>
         <div className="video-container">
           <canvas ref={canvasRef} className="video-canvas" />
-          <div
-            className="video-cta"
-            style={{ opacity: 0, pointerEvents: 'none', transition: 'opacity 0.5s ease' }}
-          >
-            <h3>LET'S TALK<br/>PACKAGING.</h3>
+          <div className="video-cta" ref={ctaRef}>
+            <h3>LET&apos;S TALK<br/>PACKAGING.</h3>
             <button className="btn-primary">GET A QUOTE →</button>
           </div>
         </div>

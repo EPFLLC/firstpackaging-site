@@ -72,16 +72,16 @@ export default function Home() {
 
           <div className="kpi-row">
             <div className="kpi-item">
-              <h4>10+</h4>
-              <p>YEARS EXPERIENCE</p>
+              <h4 className="kpi-value">10+</h4>
+              <p className="kpi-label">YEARS EXPERIENCE</p>
             </div>
             <div className="kpi-item">
-              <h4>500+</h4>
-              <p>CLIENTS</p>
+              <h4 className="kpi-value">500+</h4>
+              <p className="kpi-label">CLIENTS</p>
             </div>
             <div className="kpi-item">
-              <h4>1000+</h4>
-              <p>PACKAGING SOLUTIONS</p>
+              <h4 className="kpi-value">1000+</h4>
+              <p className="kpi-label">PACKAGING SOLUTIONS</p>
             </div>
           </div>
         </div>
@@ -89,16 +89,59 @@ export default function Home() {
 
       <DomeGallery />
 
+      {/* FAQ — answers mirror the FAQPage structured data in layout.tsx */}
+      <section className="faq-section" id="faq">
+        <div className="faq-left">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="hero-title">COMMON<br/><span className="text-blue">QUESTIONS.</span></h2>
+        </div>
+        <div className="faq-right">
+          <details className="faq-item" open>
+            <summary>
+              What packaging solutions does First Packaging provide?
+              <span className="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>
+              First Packaging provides flexible packaging, labels and stickers,
+              aluminium foil lids, custom packaging, and sustainable packaging
+              options for businesses across food, beverage, healthcare, and
+              industrial sectors.
+            </p>
+          </details>
+          <details className="faq-item">
+            <summary>
+              Does First Packaging offer custom and sustainable packaging?
+              <span className="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Yes. First Packaging designs and manufactures custom packaging
+              tailored to product specifications, including eco-friendly and
+              sustainable material options.
+            </p>
+          </details>
+          <details className="faq-item">
+            <summary>
+              How can I request a quote from First Packaging?
+              <span className="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>
+              You can request a quote by clicking Get a Quote on
+              firstpackagingoman.com or emailing info@firstpackaging.com.
+            </p>
+          </details>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="cta-section" id="contact">
         <div className="cta-bg">
           <img src="https://placehold.co/1920x1080/071923/222222?text=Background" alt="Background" />
         </div>
-        <h2>LET'S BUILD THE RIGHT<br/>PACKAGING FOR<br/><span className="text-blue">YOUR BUSINESS.</span></h2>
+        <h2>LET&apos;S BUILD THE RIGHT<br/>PACKAGING FOR<br/><span className="text-blue">YOUR BUSINESS.</span></h2>
         <p className="cta-desc">Get in touch with our team for product details, samples or a custom quote.</p>
         <div className="button-group" style={{ position: 'relative', zIndex: 1 }}>
           <button className="btn-primary">GET A QUOTE →</button>
-          <button className="btn-secondary" style={{ backgroundColor: 'transparent', color: 'white', borderColor: 'white' }}>CONTACT US</button>
+          <button className="btn-secondary btn-secondary--white">CONTACT US</button>
         </div>
       </section>
 
@@ -106,7 +149,9 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-top">
           <div className="footer-brand">
-            <div className="logo">FIRST PACKAGING</div>
+            <a href="#home" className="logo" aria-label="First Packaging Home">
+              <img src="/logo.svg" alt="First Packaging" className="logo-img" />
+            </a>
             <p>Your partner for innovative and reliable packaging solutions across industries.</p>
             <div className="social-links">
               <a href="#">LinkedIn</a>
@@ -123,6 +168,7 @@ export default function Home() {
                 <li><a href="#services">Services</a></li>
                 <li><a href="#services">Products</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="#faq">FAQ</a></li>
               </ul>
             </div>
             <div className="footer-col">
@@ -146,7 +192,10 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© 2026 First Packaging. All rights reserved.</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <img src="/logomark.svg" alt="" aria-hidden="true" className="footer-logomark" />
+            <p>© 2026 First Packaging. All rights reserved.</p>
+          </div>
           <div className="footer-legal">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
