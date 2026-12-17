@@ -3,7 +3,7 @@
     "name": "First Packaging",
     "url": "https://firstpackagingoman.com",
     "email": "info@firstpackaging.com",
-    "phone": "+971 XX XXX XXXX",
+    "phone": "+968 7774 2045",
     "address": "UAE, Abu Dhabi",
     "operations": [
       { "short": "Oman", "full": "Sultanate of Oman" },
@@ -489,8 +489,8 @@
             "href": "mailto:info@firstpackagingoman.com"
           },
           {
-            "label": "+971 XX XXX XXXX",
-            "href": "tel:+971XXXXXXXXX"
+            "label": "+968 7774 2045",
+            "href": "tel:+96877742045"
           }
         ]
       }
