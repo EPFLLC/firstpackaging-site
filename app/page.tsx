@@ -81,14 +81,15 @@ export default function Home() {
         </div>
 
           <div className="w-2/3 max-md:w-full">
-            <div className="grid grid-cols-2 gap-6 max-sm:grid-cols-1">
+            <div className="grid grid-cols-2 gap-6 max-md:gap-4">
               {site.operations.map((country) => (
                 <div
-                  key={country}
+                  key={country.short}
                   className="border border-mist bg-white px-8 py-8 transition-colors hover:border-primary"
                 >
                   <h4 className="border-b-2 border-primary pb-2 font-display text-[36px] leading-none uppercase tracking-[0.04em] text-ink max-md:text-[28px]">
-                    {country}
+                    <span className="max-md:hidden">{country.full}</span>
+                    <span className="hidden max-md:inline">{country.short}</span>
                   </h4>
                 </div>
               ))}
@@ -125,8 +126,10 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <div className="hidden">
 
-      <DomeGallery />
+        <DomeGallery />
+      </div>
 
       {/* CTA Section */}
       <section

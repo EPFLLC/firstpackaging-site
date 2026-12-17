@@ -31,9 +31,8 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed left-0 top-0 z-[200] flex h-[72px] w-full items-center justify-between border-b border-mist bg-white px-12 transition-shadow duration-300 ease max-md:h-16 max-md:px-6 ${
-        scrolled ? 'shadow-[0_2px_16px_rgba(0,0,0,0.06)]' : ''
-      }`}
+      className={`fixed left-0 top-0 z-[200] flex h-[72px] w-full items-center justify-between border-b border-mist bg-white px-12 transition-shadow duration-300 ease max-md:h-16 max-md:px-6 ${scrolled ? 'shadow-[0_2px_16px_rgba(0,0,0,0.06)]' : ''
+        }`}
     >
       <a href="#home" aria-label={`${site.name} Home`} className="inline-flex items-center leading-none">
         <img src={site.logo} alt={site.name} className="block h-[3.5rem] w-auto" />
@@ -44,7 +43,7 @@ export default function Navbar() {
           <li key={link.href}>
             <a
               href={link.href}
-              className="font-body text-[13px] font-medium uppercase tracking-[0.06em] text-ink transition-colors duration-200 ease hover:text-primary"
+              className="font-body text-sm font-semibold uppercase tracking-[0.06em] text-ink transition-colors duration-200 ease hover:text-primary"
             >
               {link.label}
             </a>
@@ -54,7 +53,7 @@ export default function Navbar() {
 
       <a
         href={nav.quote.href}
-        className="font-body text-sm font-semibold tracking-[0.05em] max-md:hidden"
+        className="inline-flex items-center gap-2 bg-primary px-5 py-2.5 font-body text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-200 hover:bg-primary/90 max-md:hidden"
       >
         {nav.quote.label}
       </a>

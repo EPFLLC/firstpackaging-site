@@ -6,10 +6,10 @@
     "phone": "+971 XX XXX XXXX",
     "address": "UAE, Abu Dhabi",
     "operations": [
-      "Oman",
-      "KSA",
-      "UAE",
-      "China"
+      { "short": "Oman", "full": "Sultanate of Oman" },
+      { "short": "KSA", "full": "Kingdom of Saudi Arabia" },
+      { "short": "UAE", "full": "United Arab Emirates" },
+      { "short": "China", "full": "People's Republic of China" }
     ],
     "logo": "/logo.svg",
     "logomark": "/logomark.svg",
@@ -62,13 +62,13 @@
         "label": "SERVICES"
       },
       {
-        "href": "#contact",
+        "href": "mailto:info@firstpackagingoman.com",
         "label": "CONTACT"
       }
     ],
     "quote": {
       "label": "GET A QUOTE",
-      "href": "#contact"
+      "href": "mailto:info@firstpackagingoman.com"
     }
   },
   "hero": {
@@ -94,7 +94,7 @@
       },
       {
         "label": "GET A QUOTE",
-        "href": "#contact",
+        "href": "mailto:info@firstpackagingoman.com",
         "variant": "secondary"
       }
     ]
@@ -126,7 +126,7 @@
     ],
     "button": {
       "label": "GET A QUOTE",
-      "href": "#contact",
+      "href": "mailto:info@firstpackagingoman.com",
       "variant": "primary"
     }
   },
@@ -144,7 +144,7 @@
     "description": "We offer a wide range of packaging materials and solutions for different business needs.",
     "button": {
       "label": "EXPLORE PRODUCTS",
-      "href": "#contact",
+      "href": "mailto:info@firstpackagingoman.com",
       "variant": "secondary"
     },
     "items": [
@@ -259,15 +259,15 @@
     ],
     "kpis": [
       {
-        "value": "10+",
-        "label": "YEARS EXPERIENCE"
+        "value": "5+",
+        "label": "YEARS OF EXPERTISE"
       },
       {
         "value": "500+",
         "label": "CLIENTS"
       },
       {
-        "value": "1000+",
+        "value": "100M+",
         "label": "PACKAGING SOLUTIONS"
       }
     ]
@@ -370,8 +370,12 @@
         "answer": "Yes. First Packaging designs and manufactures custom packaging tailored to product specifications, including eco-friendly and sustainable material options."
       },
       {
+        "question": "Which countries does First Packaging operate in?",
+        "answer": "First Packaging operates across the Sultanate of Oman, the Kingdom of Saudi Arabia (KSA), the United Arab Emirates (UAE), and the People's Republic of China, serving industrial and commercial clients regionally and internationally."
+      },
+      {
         "question": "How can I request a quote from First Packaging?",
-        "answer": "You can request a quote by clicking Get a Quote on firstpackagingoman.com or emailing info@firstpackaging.com."
+        "answer": "You can request a quote by clicking Get a Quote on firstpackagingoman.com or emailing info@firstpackagingoman.com."
       }
     ]
   },
@@ -392,12 +396,12 @@
     "buttons": [
       {
         "label": "GET A QUOTE",
-        "href": "#contact",
+        "href": "mailto:info@firstpackagingoman.com",
         "variant": "primary"
       },
       {
         "label": "CONTACT US",
-        "href": "#contact",
+        "href": "mailto:info@firstpackagingoman.com",
         "variant": "secondary-white"
       }
     ]
@@ -444,7 +448,7 @@
           },
           {
             "label": "Contact",
-            "href": "#contact"
+            "href": "mailto:info@firstpackagingoman.com"
           }
         ]
       },
