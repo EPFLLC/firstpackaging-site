@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Almarai } from "next/font/google";
 import data from "@/data.json";
 import "./globals.css";
+import SmoothScroll from "../components/SmoothScroll";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -131,6 +132,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables}>
       <body>
+        <SmoothScroll />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

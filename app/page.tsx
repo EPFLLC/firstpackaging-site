@@ -4,6 +4,7 @@ import Scrollytelling from '../components/Scrollytelling';
 import DomeGallery from '../components/DomeGallery';
 import Headline from '../components/Headline';
 import Button from '../components/Button';
+import ServicesSection from '../components/ServicesSection';
 import data from '@/data.json';
 
 const { site, services, whyUs, faq, cta, footer } = data;
@@ -19,50 +20,7 @@ export default function Home() {
       <Scrollytelling />
 
       {/* Packaging Solutions */}
-      <section
-        className="flex min-h-[85vh] border-t border-mist max-md:flex-col"
-        id="services"
-      >
-        <div className="flex w-[38%] shrink-0 flex-col justify-center border-r border-mist px-14 py-[100px] max-lg:w-[42%] max-md:w-full max-md:border-r-0 max-md:border-b max-md:px-6 max-md:pb-12 max-md:pt-16">
-          <p className={`mb-5 ${EYEBROW}`}>{services.eyebrow}</p>
-          <Headline
-            lines={services.title}
-            className="mb-6 text-[clamp(44px,4.5vw,68px)]"
-          />
-          <p className="mb-9 max-w-[340px] text-[15px] leading-[1.7] text-ash">
-            {services.description}
-          </p>
-          <Button button={services.button} className="self-start" />
-        </div>
-
-        <div className="relative flex flex-1 items-center overflow-hidden py-[60px] max-md:py-10">
-          <div className="no-scrollbar flex snap-x snap-mandatory gap-[2px] overflow-x-auto px-12 [scrollbar-width:none] max-md:px-6">
-            {services.items.map(item => (
-              <div
-                className="group min-w-[260px] max-w-[280px] shrink-0 snap-start"
-                key={item.num}
-              >
-                <div className="mb-5 aspect-[3/4] w-full overflow-hidden bg-mist">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    className="h-full w-full object-cover transition-transform duration-500 ease group-hover:scale-[1.04]"
-                  />
-                </div>
-                <p className="mb-2 font-body text-[11px] font-bold uppercase tracking-[0.1em] text-primary">
-                  {item.num}
-                </p>
-                <h3 className="mb-2.5 text-xl leading-[1.1] text-ink">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-[1.5] text-muted">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
 
       {/* Why Us */}
       <section
