@@ -2,9 +2,9 @@
   "site": {
     "name": "First Packaging",
     "url": "https://firstpackagingoman.com",
-    "email": "info@firstpackaging.com",
+    "email": "info@firstpackagingoman.com",
     "phone": "+968 7774 2045",
-    "address": "UAE, Abu Dhabi",
+    "address": "Falaj al Ouhi, Sohar, Sultanate of Oman - Zipcode 311",
     "operations": [
       { "short": "Oman", "full": "Sultanate of Oman" },
       { "short": "KSA", "full": "Kingdom of Saudi Arabia" },
@@ -50,25 +50,25 @@
   "nav": {
     "links": [
       {
-        "href": "#home",
+        "href": "/#home",
         "label": "HOME"
       },
       {
-        "href": "#about",
+        "href": "/#about",
         "label": "ABOUT US"
       },
       {
-        "href": "#services",
+        "href": "/#services",
         "label": "SERVICES"
       },
       {
-        "href": "mailto:info@firstpackagingoman.com",
+        "href": "/contact",
         "label": "CONTACT"
       }
     ],
     "quote": {
       "label": "GET A QUOTE",
-      "href": "mailto:info@firstpackagingoman.com"
+      "href": "/contact"
     }
   },
   "hero": {
@@ -94,13 +94,13 @@
       },
       {
         "label": "GET A QUOTE",
-        "href": "mailto:info@firstpackagingoman.com",
+        "href": "/contact",
         "variant": "secondary"
       }
     ]
   },
   "about": {
-    "ghost": "PKG",
+    "ghost": "PACK",
     "eyebrow": "ABOUT US",
     "title": [
       "ABOUT",
@@ -126,7 +126,7 @@
     ],
     "button": {
       "label": "GET A QUOTE",
-      "href": "mailto:info@firstpackagingoman.com",
+      "href": "/contact",
       "variant": "primary"
     }
   },
@@ -144,7 +144,7 @@
     "description": "We offer a wide range of packaging materials and solutions for different business needs.",
     "button": {
       "label": "EXPLORE PRODUCTS",
-      "href": "mailto:info@firstpackagingoman.com",
+      "href": "/contact",
       "variant": "secondary"
     },
     "items": [
@@ -232,8 +232,8 @@
       }
     ],
     "image": {
-      "src": "/lam machine.webp",
-      "alt": "Industrial Factory"
+      "src": "/rotogravure.webp",
+      "alt": "High Speed Rotogravure printing machine"
     },
     "benefits": [
       {
@@ -390,18 +390,18 @@
     ],
     "description": "Get in touch with our team for product details, samples or a custom quote.",
     "image": {
-      "src": "https://placehold.co/1920x1080/071923/222222?text=Background",
-      "alt": "Background"
+      "src": "/rotogravure.webp",
+      "alt": "Rotogravure printing machine"
     },
     "buttons": [
       {
         "label": "GET A QUOTE",
-        "href": "mailto:info@firstpackagingoman.com",
+        "href": "/contact",
         "variant": "primary"
       },
       {
         "label": "CONTACT US",
-        "href": "mailto:info@firstpackagingoman.com",
+        "href": "/contact",
         "variant": "secondary-white"
       }
     ]
@@ -428,27 +428,27 @@
         "links": [
           {
             "label": "Home",
-            "href": "#home"
+            "href": "/#home"
           },
           {
             "label": "About Us",
-            "href": "#about"
+            "href": "/#about"
           },
           {
             "label": "Services",
-            "href": "#services"
+            "href": "/#services"
           },
           {
             "label": "Products",
-            "href": "#services"
+            "href": "/#services"
           },
           {
             "label": "FAQ",
-            "href": "#faq"
+            "href": "/#faq"
           },
           {
             "label": "Contact",
-            "href": "mailto:info@firstpackagingoman.com"
+            "href": "/contact"
           }
         ]
       },
@@ -457,23 +457,23 @@
         "links": [
           {
             "label": "Flexible Packaging",
-            "href": "#services"
+            "href": "/#services"
           },
           {
             "label": "Labels & Stickers",
-            "href": "#services"
+            "href": "/#services"
           },
           {
             "label": "Aluminium Foil Lids",
-            "href": "#services"
+            "href": "/#services"
           },
           {
             "label": "Custom Packaging",
-            "href": "#services"
+            "href": "/#services"
           },
           {
             "label": "Sustainable Options",
-            "href": "#services"
+            "href": "/#services"
           }
         ]
       },
@@ -481,7 +481,7 @@
         "title": "CONTACT US",
         "links": [
           {
-            "label": "Sohar, Oman",
+            "label": "Falaj al Ouhi, Sohar, Sultanate of Oman - Zipcode 311",
             "href": ""
           },
           {
@@ -498,11 +498,11 @@
     "legal": [
       {
         "label": "Privacy Policy",
-        "href": "#"
+        "href": "/privacy-policy"
       },
       {
         "label": "Terms of Service",
-        "href": "#"
+        "href": "/terms-of-service"
       }
     ]
   }

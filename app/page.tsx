@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Navbar from '../components/Navbar';
 import Scrollytelling from '../components/Scrollytelling';
 import DomeGallery from '../components/DomeGallery';
@@ -56,9 +56,12 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-12 border-t border-mist pt-10">
+          <div className="grid w-full grid-cols-3 divide-x divide-mist border border-mist max-md:grid-cols-1 max-md:divide-x-0 max-md:divide-y">
             {whyUs.kpis.map(kpi => (
-              <div key={kpi.label}>
+              <div
+                key={kpi.label}
+                className="flex flex-col items-center justify-center bg-white px-6 py-8 text-center"
+              >
                 <h4 className="mb-1.5 block font-display text-[52px] leading-none text-ink">
                   {kpi.value}
                 </h4>

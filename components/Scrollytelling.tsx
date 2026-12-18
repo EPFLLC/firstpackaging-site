@@ -269,6 +269,10 @@ export default function Scrollytelling() {
         <div className="relative h-full w-full">
           <canvas ref={canvasRef} className="block h-full w-full" />
           <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white to-transparent"
+          />
+          <div
             className="absolute bottom-8 right-8 flex min-w-[220px] flex-col items-start gap-5 bg-[rgba(5,5,5,0.88)] px-8 py-7 text-white opacity-0 pointer-events-none backdrop-blur-[4px] transition-[opacity] duration-500 ease"
             ref={ctaRef}
           >
