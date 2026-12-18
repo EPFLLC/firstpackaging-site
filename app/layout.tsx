@@ -30,9 +30,6 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   creator: site.name,
   publisher: site.name,
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [{ url: site.logomark, type: "image/svg+xml" }],
     shortcut: site.logomark,
@@ -88,9 +85,13 @@ const structuredData = {
       },
       description: meta.description,
       email: site.email,
+      telephone: site.phone,
       address: {
         "@type": "PostalAddress",
-        addressRegion: site.address,
+        streetAddress: "Falaj al Ouhi",
+        addressLocality: "Sohar",
+        addressRegion: "Sultanate of Oman",
+        postalCode: "311",
         addressCountry: "OM",
       },
       areaServed: site.operations.map(op => op.full),

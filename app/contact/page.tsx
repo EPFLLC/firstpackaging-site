@@ -9,6 +9,7 @@ const { site } = data;
 export const metadata: Metadata = {
   title: 'Contact Us',
   description: `Get in touch with ${site.name}. Request a quote, ask a question, or discuss your custom packaging project.`,
+  alternates: { canonical: '/contact' },
 };
 
 export default function ContactPage() {

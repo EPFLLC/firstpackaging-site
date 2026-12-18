@@ -8,6 +8,7 @@ const { site } = data;
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: `Privacy Policy for ${site.name}. Learn how we collect, use, and protect your personal information.`,
+  alternates: { canonical: '/privacy-policy' },
 };
 
 const sections = [

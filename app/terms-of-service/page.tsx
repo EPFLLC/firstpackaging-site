@@ -8,6 +8,7 @@ const { site } = data;
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: `Terms of Service for ${site.name}. The rules and guidelines for using our website and services.`,
+  alternates: { canonical: '/terms-of-service' },
 };
 
 const sections = [

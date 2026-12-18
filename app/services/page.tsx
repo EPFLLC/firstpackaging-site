@@ -13,6 +13,7 @@ const { services, cta } = data;
 export const metadata: Metadata = {
   title: 'Our Services',
   description: `Explore ${services.items.length} packaging solutions from First Packaging — self-adhesive stickers, die-cut lidding, printed films, laminated films, flexible pouches, shrink sleeves, and more.`,
+  alternates: { canonical: '/services' },
 };
 
 const EYEBROW =

@@ -12,6 +12,7 @@ const { site, about, whyUs, cta } = data;
 export const metadata: Metadata = {
   title: 'About Us',
   description: `Learn about First Packaging — our story, mission, and the modern equipment and experienced team behind every packaging solution we deliver.`,
+  alternates: { canonical: '/about' },
 };
 
 const EYEBROW =
