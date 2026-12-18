@@ -1,0 +1,16 @@
+{
+  "name": "First Packaging",
+  "short_name": "First Packaging",
+  "description": "Industrial & flexible packaging solutions — labels, lidding, films, pouches, shrink sleeves and more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a1f2d",
+  "icons": [
+    {
+      "src": "/logomark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

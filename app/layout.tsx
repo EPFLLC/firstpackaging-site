@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     shortcut: site.logomark,
     apple: site.logomark,
   },
+  manifest: "/manifest.json",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     description: meta.openGraph.description,
     images: [
       {
-        url: meta.openGraph.image.url,
+        url: `${site.url}${meta.openGraph.image.url}`,
         width: meta.openGraph.image.width,
         height: meta.openGraph.image.height,
         alt: meta.openGraph.image.alt,
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: meta.twitter.title,
     description: meta.twitter.description,
-    images: [meta.openGraph.image.url],
+    images: [`${site.url}${meta.openGraph.image.url}`],
   },
   robots: {
     index: true,
@@ -104,6 +105,36 @@ const structuredData = {
       publisher: { "@id": `${site.url}/#organization` },
     },
     {
+      "@type": "LocalBusiness",
+      "@id": `${site.url}/#localbusiness`,
+      name: site.name,
+      url: site.url,
+      image: `${site.url}${meta.openGraph.image.url}`,
+      email: site.email,
+      telephone: site.phone,
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Falaj al Ouhi",
+        addressLocality: "Sohar",
+        addressRegion: "Sultanate of Oman",
+        postalCode: "311",
+        addressCountry: "OM",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 24.3417,
+        longitude: 56.7147,
+      },
+      areaServed: site.operations.map(op => op.full),
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"],
+        opens: "08:00",
+        closes: "17:00",
+      },
+    },
+    {
       "@type": "FAQPage",
       "@id": `${site.url}/#faq`,
       mainEntity: faq.items.map(item => ({
@@ -131,6 +162,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <meta name="theme-color" content="#0a1f2d" />
+        <meta name="format-detection" content="telephone=no" />
         {children}
       </body>
     </html>
