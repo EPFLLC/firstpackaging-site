@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import data from '@/data.json';
 
 const { nav, site } = data;
@@ -7,6 +8,13 @@ const { nav, site } = data;
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href.startsWith('/#')) return false;
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(href + '/');
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -40,13 +48,20 @@ export default function Navbar() {
 
       <ul className="flex items-center gap-9 max-md:hidden">
         {nav.links.map(link => (
-          <li key={link.href}>
+          <li key={link.href} className="relative">
             <a
               href={link.href}
-              className="font-body text-sm font-semibold uppercase tracking-[0.06em] text-ink transition-colors duration-200 ease hover:text-primary"
+              className={`font-body text-sm font-semibold uppercase tracking-[0.06em] transition-colors duration-200 ease ${
+                isActive(link.href)
+                  ? 'text-primary'
+                  : 'text-ink hover:text-primary'
+              }`}
             >
               {link.label}
             </a>
+            {isActive(link.href) && (
+              <span className="absolute -bottom-[26px] left-0 h-[2px] w-full bg-primary" />
+            )}
           </li>
         ))}
       </ul>
@@ -81,7 +96,9 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="border-b border-mist py-4 font-body text-sm font-semibold uppercase tracking-[0.06em] last:border-b-0"
+              className={`border-b border-mist py-4 font-body text-sm font-semibold uppercase tracking-[0.06em] last:border-b-0 ${
+                isActive(link.href) ? 'text-primary' : 'text-ink'
+              }`}
             >
               {link.label}
             </a>

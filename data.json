@@ -54,11 +54,11 @@
         "label": "HOME"
       },
       {
-        "href": "/#about",
+        "href": "/about",
         "label": "ABOUT US"
       },
       {
-        "href": "/#services",
+        "href": "/services",
         "label": "SERVICES"
       },
       {
@@ -416,10 +416,6 @@
       {
         "label": "Instagram",
         "href": "#"
-      },
-      {
-        "label": "YouTube",
-        "href": "#"
       }
     ],
     "columns": [
@@ -432,11 +428,11 @@
           },
           {
             "label": "About Us",
-            "href": "/#about"
+            "href": "/about"
           },
           {
             "label": "Services",
-            "href": "/#services"
+            "href": "/services"
           },
           {
             "label": "Products",
@@ -453,27 +449,31 @@
         ]
       },
       {
-        "title": "OUR PRODUCTS",
+        "title": "OUR SERVICES",
         "links": [
           {
-            "label": "Flexible Packaging",
-            "href": "/#services"
+            "label": "Self-Adhesive Stickers",
+            "href": "/services/self-adhesive-stickers"
           },
           {
-            "label": "Labels & Stickers",
-            "href": "/#services"
+            "label": "Die-Cut Lidding",
+            "href": "/services/die-cut-lidding"
           },
           {
-            "label": "Aluminium Foil Lids",
-            "href": "/#services"
+            "label": "Printed Films",
+            "href": "/services/printed-films"
           },
           {
-            "label": "Custom Packaging",
-            "href": "/#services"
+            "label": "Laminated Films",
+            "href": "/services/laminated-films"
           },
           {
-            "label": "Sustainable Options",
-            "href": "/#services"
+            "label": "Flexible Pouches",
+            "href": "/services/flexible-pouches"
+          },
+          {
+            "label": "Shrink Sleeves",
+            "href": "/services/shrink-sleeves"
           }
         ]
       },

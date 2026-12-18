@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Mail, MapPin, Phone, Send, CheckCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 import data from '@/data.json';
 
 const { site } = data;
@@ -30,15 +31,27 @@ const contactInfo = [
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate form submission
-    setTimeout(() => {
-      setLoading(false);
+    setError(false);
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        e.currentTarget,
+        { publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY! }
+      );
       setSubmitted(true);
-    }, 800);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
@@ -189,6 +202,11 @@ export default function ContactForm() {
           />
         </div>
 
+        {error && (
+          <p className="text-sm text-red-600">
+            Something went wrong. Please try again or email us directly.
+          </p>
+        )}
         <button
           type="submit"
           disabled={loading}
