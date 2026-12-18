@@ -32,9 +32,27 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [formStartTime] = useState(() => Date.now());
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+
+    // Honeypot: bots fill hidden fields, humans don't
+    const honeypot = form.elements.namedItem('website') as HTMLInputElement;
+    if (honeypot?.value) {
+      // Silently pretend success so bots don't learn
+      setSubmitted(true);
+      return;
+    }
+
+    // Time trap: submissions faster than 3 seconds are likely bots
+    const elapsed = Date.now() - formStartTime;
+    if (elapsed < 3000) {
+      setSubmitted(true);
+      return;
+    }
+
     setLoading(true);
     setError(false);
 
@@ -42,7 +60,7 @@ export default function ContactForm() {
       await emailjs.sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        e.currentTarget,
+        form,
         { publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY! }
       );
       setSubmitted(true);
@@ -117,6 +135,15 @@ export default function ContactForm() {
 
       {/* Contact Form */}
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        {/* Honeypot — hidden from humans, bots will fill it */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute left-[-9999px] h-0 w-0 opacity-0"
+        />
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="flex flex-col gap-2">
             <label
